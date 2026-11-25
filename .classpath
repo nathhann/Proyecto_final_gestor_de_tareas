@@ -6,5 +6,35 @@
 		</attributes>
 	</classpathentry>
 	<classpathentry kind="src" path="src"/>
+	<classpathentry kind="lib" path="F:/Program Files/eclipse-workspace/Proyecto_final_gestor_de_tareas/sqlserver jdbc jars/mssql-jdbc-13.6.0.jre8.jar">
+		<attributes>
+			<attribute name="module" value="true"/>
+		</attributes>
+	</classpathentry>
+	<classpathentry kind="lib" path="F:/Program Files/eclipse-workspace/Proyecto_final_gestor_de_tareas/sqlserver jdbc jars/mssql-jdbc-13.6.0.jre8-javadoc.jar">
+		<attributes>
+			<attribute name="module" value="true"/>
+		</attributes>
+	</classpathentry>
+	<classpathentry kind="lib" path="F:/Program Files/eclipse-workspace/Proyecto_final_gestor_de_tareas/sqlserver jdbc jars/mssql-jdbc-13.6.0.jre8-sources.jar">
+		<attributes>
+			<attribute name="module" value="true"/>
+		</attributes>
+	</classpathentry>
+	<classpathentry kind="lib" path="F:/Program Files/eclipse-workspace/Proyecto_final_gestor_de_tareas/sqlserver jdbc jars/mssql-jdbc-13.6.0.jre11.jar">
+		<attributes>
+			<attribute name="module" value="true"/>
+		</attributes>
+	</classpathentry>
+	<classpathentry kind="lib" path="F:/Program Files/eclipse-workspace/Proyecto_final_gestor_de_tareas/sqlserver jdbc jars/mssql-jdbc-13.6.0.jre11-javadoc.jar">
+		<attributes>
+			<attribute name="module" value="true"/>
+		</attributes>
+	</classpathentry>
+	<classpathentry kind="lib" path="F:/Program Files/eclipse-workspace/Proyecto_final_gestor_de_tareas/sqlserver jdbc jars/mssql-jdbc-13.6.0.jre11-sources.jar">
+		<attributes>
+			<attribute name="module" value="true"/>
+		</attributes>
+	</classpathentry>
 	<classpathentry kind="output" path="bin"/>
 </classpath>
