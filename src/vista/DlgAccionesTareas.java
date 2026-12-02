@@ -7,8 +7,7 @@ import javax.swing.border.CompoundBorder;
 import javax.swing.border.EmptyBorder;
 import javax.swing.border.LineBorder;
 
-
-public class MenuAcciones extends JPopupMenu {
+public class DlgAccionesTareas extends JPopupMenu {
 
 	private static final long serialVersionUID = 1L;
 
@@ -19,25 +18,76 @@ public class MenuAcciones extends JPopupMenu {
 
 	private enum Tipo { COMPLETAR, EDITAR, ELIMINAR }
 
-	public MenuAcciones() {
+	private JLabel lblTitulo;
+	private JSeparator sep;
+	private ItemAccion itemCompletar;
+	private ItemAccion itemEditar;
+	private ItemAccion itemEliminar;
+	private int filaSeleccionada = -1;
+
+	public DlgAccionesTareas() {
 		setBackground(Color.WHITE);
 		setBorder(new CompoundBorder(new LineBorder(AZUL_BORDE, 2, true), new EmptyBorder(6, 6, 6, 6)));
 
-		JLabel lblTitulo = new JLabel("Acciones");
+		lblTitulo = new JLabel("Acciones");
 		lblTitulo.setFont(new Font("Trebuchet MS", Font.BOLD, 14));
 		lblTitulo.setForeground(AZUL_TEXTO);
 		lblTitulo.setBorder(new EmptyBorder(4, 8, 6, 8));
 		add(lblTitulo);
 
-		add(new ItemAccion("¡Completar!", VERDE, Tipo.COMPLETAR));
-		add(new ItemAccion("Editar", AZUL_TEXTO, Tipo.EDITAR));
+		itemCompletar = new ItemAccion("¡Completar!", VERDE, Tipo.COMPLETAR);
+		itemEditar = new ItemAccion("Editar", AZUL_TEXTO, Tipo.EDITAR);
+		itemEliminar = new ItemAccion("Eliminar", ROJO, Tipo.ELIMINAR);
 
-		JSeparator sep = new JSeparator();
+		add(itemCompletar);
+		add(itemEditar);
+
+		sep = new JSeparator();
 		sep.setForeground(AZUL_BORDE);
 		sep.setBackground(Color.WHITE);
 		add(sep);
 
-		add(new ItemAccion("Eliminar", ROJO, Tipo.ELIMINAR));
+		add(itemEliminar);
+	}
+
+	public void aplicarTema(boolean modoOscuro) {
+		if (modoOscuro) {
+			Color fondoOscuro = new Color(50, 50, 50);
+			setBackground(fondoOscuro);
+			lblTitulo.setForeground(new Color(120, 175, 245));
+			sep.setBackground(fondoOscuro);
+			itemCompletar.setColor(new Color(55, 200, 125));
+			itemEditar.setColor(new Color(110, 175, 250));
+			itemEliminar.setColor(new Color(245, 95, 95));
+		} else {
+			setBackground(Color.WHITE);
+			lblTitulo.setForeground(AZUL_TEXTO);
+			sep.setBackground(Color.WHITE);
+			itemCompletar.setColor(VERDE);
+			itemEditar.setColor(AZUL_TEXTO);
+			itemEliminar.setColor(ROJO);
+		}
+		repaint();
+	}
+
+	public JMenuItem getItemCompletar() {
+		return itemCompletar;
+	}
+
+	public JMenuItem getItemEditar() {
+		return itemEditar;
+	}
+
+	public JMenuItem getItemEliminar() {
+		return itemEliminar;
+	}
+
+	public int getFilaSeleccionada() {
+		return filaSeleccionada;
+	}
+
+	public void setFilaSeleccionada(int filaSeleccionada) {
+		this.filaSeleccionada = filaSeleccionada;
 	}
 
 	/** Opción del menú con icono dibujado y resaltado al pasar el mouse. */
@@ -45,7 +95,7 @@ public class MenuAcciones extends JPopupMenu {
 
 		private static final long serialVersionUID = 1L;
 
-		private final Color color;
+		private Color color;
 		private final Tipo tipo;
 
 		ItemAccion(String texto, Color color, Tipo tipo) {
@@ -58,6 +108,10 @@ public class MenuAcciones extends JPopupMenu {
 			setFont(new Font("Trebuchet MS", Font.BOLD, 14));
 			setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
 			setPreferredSize(new Dimension(180, 36));
+		}
+
+		public void setColor(Color color) {
+			this.color = color;
 		}
 
 		@Override
@@ -106,26 +160,5 @@ public class MenuAcciones extends JPopupMenu {
 			}
 			g2.translate(-x, -y);
 		}
-	}
-
-	// Prueba visual: haz clic en la ventana para ver el menú
-	public static void main(String[] args) {
-		EventQueue.invokeLater(() -> {
-			JFrame f = new JFrame("Prueba MenuAcciones");
-			f.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-			f.setSize(400, 300);
-			f.setLocationRelativeTo(null);
-			JPanel p = new JPanel();
-			p.setBackground(Color.WHITE);
-			p.add(new JLabel("Haz clic en cualquier parte"));
-			p.addMouseListener(new java.awt.event.MouseAdapter() {
-				@Override
-				public void mousePressed(java.awt.event.MouseEvent e) {
-					new MenuAcciones().show(e.getComponent(), e.getX(), e.getY());
-				}
-			});
-			f.setContentPane(p);
-			f.setVisible(true);
-		});
 	}
 }

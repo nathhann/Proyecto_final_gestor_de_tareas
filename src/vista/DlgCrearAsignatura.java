@@ -1,6 +1,8 @@
 package vista;
 
 import java.awt.*;
+import java.awt.event.MouseAdapter;
+import java.awt.event.MouseEvent;
 import java.awt.geom.RoundRectangle2D;
 
 import javax.swing.*;
@@ -8,15 +10,17 @@ import javax.swing.border.CompoundBorder;
 import javax.swing.border.EmptyBorder;
 import javax.swing.border.LineBorder;
 
-public class DialogCrearClase extends JDialog {
+public class DlgCrearAsignatura extends JDialog {
 
-	/**
-	 * 
-	 */
 	private static final long serialVersionUID = 1L;
+	private JPanel panel;
+	private JLabel lblNombre;
 	private JTextField txtNombre;
+	private JButton btnCrear;
+	private Point puntoArrastre;
+	private Color colorBordePanel = new Color(25, 85, 160);
 
-	public DialogCrearClase(Frame padre) {
+	public DlgCrearAsignatura(Frame padre) {
 		super(padre, true);
 		setUndecorated(true);
 		setSize(460, 205);
@@ -24,12 +28,27 @@ public class DialogCrearClase extends JDialog {
 		setLocationRelativeTo(padre);
 		setDefaultCloseOperation(DISPOSE_ON_CLOSE);
 
-		JPanel panel = new JPanel(null);
+		panel = new JPanel(null) {
+			private static final long serialVersionUID = 1L;
+
+			@Override
+			protected void paintChildren(Graphics g) {
+				super.paintChildren(g);
+				Graphics2D g2 = (Graphics2D) g.create();
+				g2.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
+				g2.setColor(colorBordePanel);
+				g2.setStroke(new BasicStroke(2f));
+				g2.drawRoundRect(1, 1, getWidth() - 3, getHeight() - 3, 22, 22);
+				g2.dispose();
+			}
+		};
 		panel.setBackground(Color.WHITE);
 		setContentPane(panel);
 
-		//Franja azul con degradado (igual que el header)
+		// Franja azul con degradado
 		JPanel franja = new JPanel(null) {
+			private static final long serialVersionUID = 1L;
+
 			@Override
 			protected void paintComponent(Graphics g) {
 				Graphics2D g2 = (Graphics2D) g.create();
@@ -40,6 +59,21 @@ public class DialogCrearClase extends JDialog {
 		};
 		franja.setBounds(0, 0, 460, 50);
 		panel.add(franja);
+
+		MouseAdapter arrastre = new MouseAdapter() {
+			@Override
+			public void mousePressed(MouseEvent e) {
+				puntoArrastre = e.getPoint();
+			}
+
+			@Override
+			public void mouseDragged(MouseEvent e) {
+				Point p = getLocation();
+				setLocation(p.x + e.getX() - puntoArrastre.x, p.y + e.getY() - puntoArrastre.y);
+			}
+		};
+		franja.addMouseListener(arrastre);
+		franja.addMouseMotionListener(arrastre);
 
 		JLabel lblTitulo = new JLabel("Crear una nueva clase");
 		lblTitulo.setFont(new Font("Trebuchet MS", Font.BOLD, 18));
@@ -58,15 +92,16 @@ public class DialogCrearClase extends JDialog {
 		btnX.addActionListener(e -> dispose());
 		franja.add(btnX);
 
-		
-		//Etiqueta y caja de texto
-		JLabel lblNombre = new JLabel("Nombre de la clase");
+		// Etiqueta y caja de texto
+		lblNombre = new JLabel("Nombre de la clase");
 		lblNombre.setFont(new Font("Trebuchet MS", Font.BOLD, 14));
 		lblNombre.setForeground(new Color(25, 85, 160));
 		lblNombre.setBounds(25, 62, 300, 22);
 		panel.add(lblNombre);
 
 		txtNombre = new JTextField() {
+			private static final long serialVersionUID = 1L;
+
 			@Override
 			protected void paintComponent(Graphics g) {
 				super.paintComponent(g);
@@ -87,9 +122,10 @@ public class DialogCrearClase extends JDialog {
 		txtNombre.setBounds(25, 88, 410, 38);
 		panel.add(txtNombre);
 
-		
-		//Boton verde redondeado
-		JButton btnCrear = new JButton("Crear clase") {
+		// Boton verde redondeado
+		btnCrear = new JButton("Crear clase") {
+			private static final long serialVersionUID = 1L;
+
 			@Override
 			protected void paintComponent(Graphics g) {
 				Graphics2D g2 = (Graphics2D) g.create();
@@ -109,16 +145,43 @@ public class DialogCrearClase extends JDialog {
 		btnCrear.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
 		btnCrear.setBounds(25, 146, 410, 40);
 		panel.add(btnCrear);
+
+		getRootPane().registerKeyboardAction(e -> dispose(),
+				KeyStroke.getKeyStroke("ESCAPE"), JComponent.WHEN_IN_FOCUSED_WINDOW);
+	}
+
+	public void aplicarTema(boolean modoOscuro) {
+		if (modoOscuro) {
+			panel.setBackground(new Color(50, 50, 50));
+			lblNombre.setForeground(new Color(120, 175, 245));
+			txtNombre.setBackground(new Color(65, 65, 65));
+			txtNombre.setForeground(Color.WHITE);
+			txtNombre.setCaretColor(Color.WHITE);
+			colorBordePanel = new Color(100, 145, 210);
+		} else {
+			panel.setBackground(Color.WHITE);
+			lblNombre.setForeground(new Color(25, 85, 160));
+			txtNombre.setBackground(Color.WHITE);
+			txtNombre.setForeground(Color.BLACK);
+			txtNombre.setCaretColor(Color.BLACK);
+			colorBordePanel = new Color(25, 85, 160);
+		}
+		panel.repaint();
+	}
+
+	public void limpiarFormulario() {
+		txtNombre.setText("");
 	}
 
 	public String getNombre() {
 		return txtNombre.getText();
 	}
 
-	public static void main(String[] args) {
-		EventQueue.invokeLater(() -> {
-			DialogCrearClase d = new DialogCrearClase(null);
-			d.setVisible(true);
-		});
+	public JTextField getTxtNombre() {
+		return txtNombre;
+	}
+
+	public JButton getBtnCrear() {
+		return btnCrear;
 	}
 }

@@ -8,7 +8,7 @@ import java.awt.geom.RoundRectangle2D;
 import javax.swing.*;
 import javax.swing.border.LineBorder;
 
-public class DialogEliminarClase extends JDialog {
+public class DlgEliminarAsignatura extends JDialog {
 
 	private static final long serialVersionUID = 1L;
 
@@ -22,10 +22,15 @@ public class DialogEliminarClase extends JDialog {
 
 	private static final String PLACEHOLDER = "Selecciona una clase para eliminar.";
 
+	private JPanel panel;
+	private JLabel lblClase;
+	private JLabel lblNota;
 	private JComboBox<String> cmbClases;
+	private JButton btnEliminar;
 	private Point puntoArrastre;
+	private Color colorBordePanel = AZUL_TEXTO;
 
-	public DialogEliminarClase(Frame padre, java.util.List<String> clases) {
+	public DlgEliminarAsignatura(Frame padre, java.util.List<String> clases) {
 		super(padre, true);
 		setUndecorated(true);
 		setSize(ANCHO, ALTO);
@@ -34,7 +39,7 @@ public class DialogEliminarClase extends JDialog {
 		setDefaultCloseOperation(DISPOSE_ON_CLOSE);
 
 		// Panel principal con contorno azul fino
-		JPanel panel = new JPanel(null) {
+		panel = new JPanel(null) {
 			private static final long serialVersionUID = 1L;
 
 			@Override
@@ -42,7 +47,7 @@ public class DialogEliminarClase extends JDialog {
 				super.paintChildren(g);
 				Graphics2D g2 = (Graphics2D) g.create();
 				g2.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
-				g2.setColor(AZUL_TEXTO);
+				g2.setColor(colorBordePanel);
 				g2.setStroke(new BasicStroke(2f));
 				g2.drawRoundRect(1, 1, getWidth() - 3, getHeight() - 3, 22, 22);
 				g2.dispose();
@@ -51,7 +56,7 @@ public class DialogEliminarClase extends JDialog {
 		panel.setBackground(Color.WHITE);
 		setContentPane(panel);
 
-		// Franja azul con degradado (igual que el header)
+		// Franja azul con degradado
 		JPanel franja = new JPanel(null) {
 			private static final long serialVersionUID = 1L;
 
@@ -66,7 +71,6 @@ public class DialogEliminarClase extends JDialog {
 		franja.setBounds(0, 0, ANCHO, 50);
 		panel.add(franja);
 
-		// Mover la ventana arrastrando la franja
 		MouseAdapter arrastre = new MouseAdapter() {
 			@Override
 			public void mousePressed(MouseEvent e) {
@@ -100,19 +104,14 @@ public class DialogEliminarClase extends JDialog {
 		franja.add(btnX);
 
 		// Etiqueta y selector de clase
-		JLabel lblClase = new JLabel("Clase");
+		lblClase = new JLabel("Clase");
 		lblClase.setFont(new Font("Trebuchet MS", Font.BOLD, 14));
 		lblClase.setForeground(AZUL_TEXTO);
 		lblClase.setBounds(25, 62, 300, 22);
 		panel.add(lblClase);
 
 		cmbClases = new JComboBox<>();
-		cmbClases.addItem(PLACEHOLDER);
-		if (clases != null) {
-			for (String c : clases) {
-				cmbClases.addItem(c);
-			}
-		}
+		cargarClases(clases);
 		cmbClases.setFont(new Font("Trebuchet MS", Font.PLAIN, 14));
 		cmbClases.setBackground(Color.WHITE);
 		cmbClases.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
@@ -121,7 +120,7 @@ public class DialogEliminarClase extends JDialog {
 		panel.add(cmbClases);
 
 		// Nota informativa
-		JLabel lblNota = new JLabel(
+		lblNota = new JLabel(
 				"<html>Nota: no se pueden eliminar clases que tengan tareas activas.</html>");
 		lblNota.setFont(new Font("Trebuchet MS", Font.PLAIN, 12));
 		lblNota.setForeground(new Color(110, 110, 120));
@@ -129,7 +128,7 @@ public class DialogEliminarClase extends JDialog {
 		panel.add(lblNota);
 
 		// Boton rojo redondeado
-		JButton btnEliminar = new JButton("Eliminar clase") {
+		btnEliminar = new JButton("Eliminar clase") {
 			private static final long serialVersionUID = 1L;
 
 			@Override
@@ -158,11 +157,48 @@ public class DialogEliminarClase extends JDialog {
 				KeyStroke.getKeyStroke("ESCAPE"), JComponent.WHEN_IN_FOCUSED_WINDOW);
 	}
 
-	public static void main(String[] args) {
-		EventQueue.invokeLater(() -> {
-			DialogEliminarClase d = new DialogEliminarClase(null,
-					java.util.Arrays.asList("Cálculo AB", "Física", "Programación"));
-			d.setVisible(true);
-		});
+	public void aplicarTema(boolean modoOscuro) {
+		if (modoOscuro) {
+			panel.setBackground(new Color(50, 50, 50));
+			lblClase.setForeground(new Color(120, 175, 245));
+			cmbClases.setBackground(new Color(65, 65, 65));
+			cmbClases.setForeground(Color.WHITE);
+			lblNota.setForeground(new Color(190, 190, 200));
+			colorBordePanel = new Color(100, 145, 210);
+		} else {
+			panel.setBackground(Color.WHITE);
+			lblClase.setForeground(AZUL_TEXTO);
+			cmbClases.setBackground(Color.WHITE);
+			cmbClases.setForeground(Color.BLACK);
+			lblNota.setForeground(new Color(110, 110, 120));
+			colorBordePanel = AZUL_TEXTO;
+		}
+		panel.repaint();
+	}
+
+	public void cargarClases(java.util.List<String> clases) {
+		cmbClases.removeAllItems();
+		cmbClases.addItem(PLACEHOLDER);
+		if (clases != null) {
+			for (String c : clases) {
+				cmbClases.addItem(c);
+			}
+		}
+		cmbClases.setSelectedIndex(0);
+	}
+
+	public String getClaseSeleccionada() {
+		if (cmbClases.getSelectedIndex() <= 0) {
+			return null;
+		}
+		return (String) cmbClases.getSelectedItem();
+	}
+
+	public JComboBox<String> getCmbClases() {
+		return cmbClases;
+	}
+
+	public JButton getBtnEliminar() {
+		return btnEliminar;
 	}
 }
