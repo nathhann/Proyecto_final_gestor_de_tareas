@@ -33,11 +33,9 @@ public class VentanaPrincipal {
 	private JTable tableAsig;
 	private JTable tableTareas;
 	private JPanel pHeader, pClases, pTareas;
-
 	
 	private static final Color LIGHT_BG = Color.WHITE;
 	private static final Color LIGHT_FG = Color.BLACK;
-	
 	private static final Color DARK_BG = new Color(50, 50, 50);
 	private static final Color DARK_FG = Color.white;
 
@@ -95,14 +93,19 @@ public class VentanaPrincipal {
 		lblLogo.setCursor(Cursor.getPredefinedCursor(Cursor.DEFAULT_CURSOR));
 		lblLogo.setIcon(new ImageIcon("C:\\Users\\Anis\\eclipse-workspace\\Proyecto_final_gestor_de_tareas\\imagenes\\checklist (1).png"));
 		
+		ImageIcon iconoClaro = new ImageIcon("C:\\Users\\Anis\\eclipse-workspace\\Proyecto_final_gestor_de_tareas\\imagenes\\summer (2).png");
 		JToggleButton btnTema = new JToggleButton("");
 		btnTema.addItemListener(new ItemListener() {
 			public void itemStateChanged(ItemEvent e) {
 				
 				if (e.getStateChange() == ItemEvent.SELECTED) {
 		            applyTheme(DARK_BG, DARK_FG);
+		            btnTema.setIcon(iconoClaro);
+
 		        } else {
-		            applyTheme(LIGHT_BG, LIGHT_FG); 
+		            applyTheme(LIGHT_BG, LIGHT_FG);
+		    		btnTema.setIcon(new ImageIcon("C:\\Users\\Anis\\eclipse-workspace\\Proyecto_final_gestor_de_tareas\\imagenes\\dark (2).png"));
+
 		        }
 			}
 		});
@@ -110,7 +113,7 @@ public class VentanaPrincipal {
 		
 		btnTema.setForeground(new Color(255, 255, 255));
 		btnTema.setBackground(new Color(255, 255, 255));
-		btnTema.setIcon(new ImageIcon("C:\\Users\\Anis\\eclipse-workspace\\Proyecto_final_gestor_de_tareas\\imagenes\\summer (2).png"));
+		btnTema.setIcon(new ImageIcon("C:\\Users\\Anis\\eclipse-workspace\\Proyecto_final_gestor_de_tareas\\imagenes\\dark (2).png"));
 		btnTema.setBounds(836, 14, 49, 36);
 		pHeader.add(btnTema);
 		
@@ -214,7 +217,6 @@ public class VentanaPrincipal {
 		    tableTareas.getTableHeader().setForeground(foreground);
 		    
 		    
-		    //
 		    tableAsig.setSelectionBackground(new Color(100, 100, 100));
 		    tableAsig.setSelectionForeground(Color.WHITE);
 
@@ -233,5 +235,4 @@ public class VentanaPrincipal {
 
 		    }
 		}
-	
 }
