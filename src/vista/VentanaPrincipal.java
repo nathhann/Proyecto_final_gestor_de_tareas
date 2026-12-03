@@ -34,6 +34,10 @@ import javax.swing.event.TableModelListener;
 import javax.swing.table.DefaultTableCellRenderer;
 import javax.swing.table.DefaultTableModel;
 
+import controlador.AsignaturaControlador;
+import controlador.TareaControlador;
+import dao.ConexionDB;
+
 public class VentanaPrincipal {
 
 	private JFrame frame;
@@ -44,11 +48,13 @@ public class VentanaPrincipal {
 	private JPanel pHeader, pClases, pTareas;
 	private JButton btnAgregarClase, btnEliminarClase, btnCrearTarea;
 
-	// Diálogos y menú emergente conectados (preparados para los controladores)
 	private DlgCrearAsignatura dlgCrearAsignatura;
 	private DlgTareas dlgTareas;
 	private DlgEliminarAsignatura dlgEliminarAsignatura;
 	private DlgAccionesTareas popupAccionesTareas;
+	
+	private AsignaturaControlador asignaturaControlador;
+	private TareaControlador tareaControlador;
 
 	private boolean modoOscuro = false;
 
@@ -79,6 +85,20 @@ public class VentanaPrincipal {
 	public VentanaPrincipal() {
 		initialize();
 		inicializarDialogos();
+		inicializarControladores();
+	}
+	
+	private void inicializarControladores() {
+		asignaturaControlador = new AsignaturaControlador(this);
+		tareaControlador = new TareaControlador(this);
+		tareaControlador.setOnTareasCambiadas(() -> asignaturaControlador.cargarTablaAsignaturas());
+
+		frame.addWindowListener(new java.awt.event.WindowAdapter() {
+			@Override
+			public void windowClosing(java.awt.event.WindowEvent e) {
+				ConexionDB.getInstancia().cerrarConexion();
+			}
+		});
 	}
 
 	/**
@@ -387,8 +407,6 @@ public class VentanaPrincipal {
 		tableTareas.setShowGrid(true);
 		tableTareas.setGridColor(new Color(190, 215, 245));
 		tableTareas.setRowHeight(28);
-
-		// Despliega DlgAccionesTareas al hacer clic en la columna "Acciones" o doble clic en una fila
 		tableTareas.addMouseListener(new MouseAdapter() {
 			@Override
 			public void mouseClicked(MouseEvent e) {

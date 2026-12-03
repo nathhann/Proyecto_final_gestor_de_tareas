@@ -90,7 +90,7 @@ public class DlgAccionesTareas extends JPopupMenu {
 		this.filaSeleccionada = filaSeleccionada;
 	}
 
-	/** Opción del menú con icono dibujado y resaltado al pasar el mouse. */
+	// Opción del menú con icono dibujado y resaltado al pasar el mouse.
 	private static class ItemAccion extends JMenuItem {
 
 		private static final long serialVersionUID = 1L;

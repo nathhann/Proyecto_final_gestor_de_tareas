@@ -59,11 +59,4 @@ public class Tarea extends EntidadBase {
     public void setAsignatura(Asignatura asignatura) {
         this.asignatura = asignatura;
     }
-
-    @Override
-    public String toString() {
-        String estado = completada ? "[Completada]" : "[Pendiente]";
-        String nombreAsignatura = (asignatura != null) ? asignatura.getNombre() : "Sin asignatura";
-        return estado + " " + nombre + " (" + nombreAsignatura + " - Entrega: " + fechaEntrega + ")";
-    }
 }

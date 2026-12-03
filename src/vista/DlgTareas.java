@@ -115,7 +115,6 @@ public class DlgTareas extends JDialog {
 		btnX.addActionListener(e -> dispose());
 		franja.add(btnX);
 
-		// Campo 1: Nombre de la tarea
 		lblNombre = new JLabel("Nombre de la tarea");
 		lblNombre.setFont(new Font("Trebuchet MS", Font.BOLD, 14));
 		lblNombre.setForeground(AZUL_TEXTO);
@@ -126,7 +125,6 @@ public class DlgTareas extends JDialog {
 		txtNombre.setBounds(25, 88, 410, 38);
 		panel.add(txtNombre);
 
-		// Campo 2: Fecha de entrega (AAAA-MM-DD)
 		lblFecha = new JLabel("Fecha de entrega (AAAA-MM-DD)");
 		lblFecha.setFont(new Font("Trebuchet MS", Font.BOLD, 14));
 		lblFecha.setForeground(AZUL_TEXTO);
